@@ -1,0 +1,26 @@
+{
+    "name": "file_orphan_candidate",
+    "description": "GC 고아 후보 대장. 디스크에는 있으나 file_meta 레코드가 없는 파일을 GC 가 즉시 삭제하지 않고, 최초 발견 시각을 여기 기록한다. 다음 주기에 여전히 고아이고 grace 기간을 넘긴 경우에만 삭제한다(reindex 등으로 file_meta 가 잠시 비어 멀쩡한 파일을 삭제하는 사고 방지). GC 워커가 자동 기록.",
+    "license_scope": false,
+    "history": false,
+    "hard_delete": true,
+    "read_only": true,
+    "index_table_only": true,
+    "index_updated_time": false,
+    "fields": {
+        "storage_key": {
+            "comment": "고아 후보 파일의 스토리지 키 (primary 백엔드 내 상대 경로)",
+            "type": "varchar(512)",
+            "unique": true,
+            "required": true
+        },
+        "first_seen_time": {
+            "index": true,
+            "comment": "이 파일이 처음 고아(file_meta 없음)로 발견된 시각. grace 경과 판정 기준"
+        },
+        "last_seen_time": {
+            "comment": "가장 최근 고아로 재확인된 시각"
+        }
+    },
+    "data_encryption": false
+}

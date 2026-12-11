@@ -1,0 +1,8 @@
+{
+    "_comment": "CORS 설정 예시. cors_allow_origins 는 구체적인 도메인으로 제한하세요(쉼표로 여러 개). 환경별 오버라이드(environments)는 지원하지 않습니다.",
+    "cors_enabled": true,
+    "cors_allow_credentials": false,
+    "cors_allow_headers": "Origin,Content-Type,Accept,Authorization,X-API-Key,X-Signature,X-Timestamp,X-Nonce,X-Transaction-ID,X-CSRF-Token",
+    "cors_allow_methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+    "cors_allow_origins": "https://your-domain.com"
+}

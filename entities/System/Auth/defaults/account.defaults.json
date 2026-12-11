@@ -1,0 +1,58 @@
+[
+    {
+        "email": "admin1@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "관리자1",
+        "passwd": "admin12345",
+        "rbac_role": "admin",
+        "status": "active"
+    },
+    {
+        "email": "admin2@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "관리자2",
+        "passwd": "admin12345",
+        "rbac_role": "admin",
+        "status": "active"
+    },
+    {
+        "email": "admin3@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "관리자3",
+        "passwd": "admin12345",
+        "rbac_role": "admin",
+        "status": "active"
+    },
+    {
+        "email": "test1@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "테스트1",
+        "passwd": "test12345",
+        "rbac_role": "user",
+        "status": "active"
+    },
+    {
+        "email": "test2@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "테스트2",
+        "passwd": "test12345",
+        "rbac_role": "user",
+        "status": "active"
+    },
+    {
+        "email": "test3@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "테스트3",
+        "passwd": "test12345",
+        "rbac_role": "user",
+        "status": "active"
+    },
+    {
+        "email": "test4@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "테스트4",
+        "passwd": "test12345",
+        "rbac_role": "user",
+        "status": "active"
+    },
+    {
+        "email": "test5@${DEFAULT_EMAIL_DOMAIN}",
+        "name": "테스트5",
+        "passwd": "test12345",
+        "rbac_role": "user",
+        "status": "active"
+    }
+]

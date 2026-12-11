@@ -1,0 +1,11 @@
+{
+    "_comment": "JWT 설정 예시. secret 은 반드시 환경변수로 주입하세요(JWT_SECRET 이 비어 있으면 JWT 인증이 꺼진 채 기동합니다. 32바이트 이상의 무작위 값 권장). access_ttl_sec 은 보안 수준에 맞게 조정하세요.",
+    "enabled": true,
+    "secret": "${JWT_SECRET}",
+    "access_ttl_sec": 3600,
+    "refresh_ttl_sec": 1209600,
+    "issuer": "entity-server",
+
+    "_comment_algorithm": "서명 알고리즘은 HS256 고정입니다(algorithm 키는 읽지 않습니다).",
+    "_comment_ttl": "access_ttl_sec=3600(1시간), refresh_ttl_sec=1209600(14일) 기본값"
+}

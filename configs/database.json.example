@@ -1,0 +1,102 @@
+// ──────────────────────────────────────────────────────────────────────────
+// database.json 설정 예시 (주석 포함 예시 전용 파일 — 실제 파일은 순수 JSON)
+//
+// "default"     : 사용할 그룹 이름 (groups 키 중 하나)
+// "groups"      : 드라이버별 연결 설정 모음
+//   driver        : "mysql" | "mariadb" | "tidb" | "postgres" | "sqlite" | "sqlserver"
+//                   (NoSQL 드라이버는 파일 끝의 안내 참고 — 아직 지원하지 않음)
+//
+// 환경 변수 참조: "${ENV_VAR_NAME}" 형식으로 값을 주입합니다.
+// ──────────────────────────────────────────────────────────────────────────
+{
+    "default": "development",
+    "groups": {
+        // ── MySQL (SQL) ─────────────────────────────────────────────────
+        "development": {
+            "driver": "mysql",
+            "host": "${DB_HOST_DEVELOPMENT}",
+            "port": "${DB_PORT_DEVELOPMENT}",
+            "database": "${DB_NAME_DEVELOPMENT}",
+            "user": "${DB_USER_DEVELOPMENT}",
+            "password": "${DB_PASSWORD_DEVELOPMENT}",
+            "maxOpenConns": 20,
+            "maxIdleConns": 10,
+            "connMaxLifetimeSec": 3600
+        },
+        "production": {
+            "driver": "mysql",
+            "host": "${DB_HOST_PRODUCTION}",
+            "port": "${DB_PORT_PRODUCTION}",
+            "database": "${DB_NAME_PRODUCTION}",
+            "user": "${DB_USER_PRODUCTION}",
+            "password": "${DB_PASSWORD_PRODUCTION}",
+            "maxOpenConns": 50,
+            "maxIdleConns": 25,
+            "connMaxLifetimeSec": 3600
+        }
+    }
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// NoSQL DataStore (mongodb · dynamodb · firestore · scylladb · couchdb) — 아직 지원하지 않습니다
+//
+// NoSQL 어댑터는 확장용으로 남겨 둔 것입니다. 서버는 database.json 최상위(flat)의
+// driver · uri · host · port · username · password · database · options 만 DataStore 설정으로 읽고,
+// "groups" 안에 적은 NoSQL 드라이버는 DataStore 로 읽지 않습니다.
+// 또 SQL 그룹이 하나도 없으면 기동하지 않습니다(NoSQL-only mode is not supported yet) —
+// 아래 최상위 키는 위의 "default" · "groups"(SQL)와 한 문서에 함께 있을 때만 뜻이 있습니다.
+// 드라이버 전용 값(DynamoDB region · endpoint · access_key · secret_key, Firestore project_id ·
+// credentials_file, ScyllaDB consistency 등)은 "options" 객체에 문자열로 적습니다.
+// ──────────────────────────────────────────────────────────────────────────
+
+// MongoDB flat 형식
+{
+    "driver": "mongodb",
+    "uri": "mongodb://localhost:27017",
+    "database": "entity_server"
+}
+
+// MongoDB — 환경변수 방식
+{
+    "driver": "mongodb",
+    "host": "${MONGO_HOST}",
+    "port": 27017,
+    "username": "${MONGO_USER}",
+    "password": "${MONGO_PASSWORD}",
+    "database": "${MONGO_DATABASE}"
+}
+
+// DynamoDB flat 형식
+{
+    "driver": "dynamodb",
+    "options": {
+        "region": "ap-northeast-2",
+        "access_key": "${AWS_ACCESS_KEY_ID}",
+        "secret_key": "${AWS_SECRET_ACCESS_KEY}"
+    }
+}
+
+// Firestore flat 형식
+{
+    "driver": "firestore",
+    "options": {
+        "project_id": "my-gcp-project",
+        "credentials_file": "/path/to/service-account.json"
+    }
+}
+
+// ScyllaDB flat 형식
+{
+    "driver": "scylladb",
+    "host": "${SCYLLA_HOST}",
+    "port": 9042,
+    "database": "${SCYLLA_KEYSPACE}",
+    "username": "${SCYLLA_USER}",
+    "password": "${SCYLLA_PASSWORD}"
+}
+
+// CouchDB flat 형식
+{
+    "driver": "couchdb",
+    "uri": "http://${COUCH_USER}:${COUCH_PASS}@${COUCH_HOST}:5984/"
+}

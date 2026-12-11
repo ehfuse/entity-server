@@ -1,0 +1,27 @@
+{
+    "name": "addr_sido",
+    "description": "시/도 마스터 데이터 (data_rgn1)",
+    "license_scope": false,
+    "hard_delete": true,
+    "index_table_only": true,
+    "index_updated_time": false,
+    "reset_defaults_quiet": true,
+    "fields": {
+        "sido": {
+            "index": true,
+            "comment": "시도 정식명칭",
+            "required": true,
+            "unique": true
+        },
+        "sido_short": {
+            "index": true,
+            "comment": "시도 축약명칭",
+            "required": true,
+            "unique": true
+        },
+        "sido_aliases": {
+            "index": true,
+            "comment": "시도 별칭(구명칭 등, 콤마구분). 주소 resolve 시 이 별칭으로도 시도가 매칭된다."
+        }
+    }
+}

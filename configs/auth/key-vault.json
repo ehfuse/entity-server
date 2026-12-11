@@ -1,0 +1,8 @@
+{
+    "enabled": false,
+    "provider": "aws-kms",
+    "region": "ap-northeast-2",
+    "key_id": "alias/entity-server",
+    "env": ["ENCRYPTION_KEY", "BACKUP_ENCRYPT_KEY"],
+    "timeout_sec": 10
+}

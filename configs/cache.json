@@ -1,0 +1,23 @@
+{
+    "description": "전역 캐시 설정. driver는 memory | file | memcached(memcache) | redis | sqlite 지원. max_bytes 는 memory 드라이버의 총 바이트 상한(기본 1GB, 0 이면 무제한). 키 접두사는 server.json 의 namespace 를 쓴다. 엔티티별 설정(cache)은 이 기본값을 override.",
+    "defaults": {
+        "enabled": true,
+        "driver": "memory",
+        "ttl_seconds": 60,
+        "max_bytes": 1073741824
+    },
+    "drivers": {
+        "file": {
+            "dir": ".cache/entity"
+        },
+        "memcached": {
+            "servers": ["127.0.0.1:11211"]
+        },
+        "redis": {
+            "addr": "127.0.0.1:6379",
+            "password": "",
+            "db": 0,
+            "op_timeout_seconds": 2
+        }
+    }
+}

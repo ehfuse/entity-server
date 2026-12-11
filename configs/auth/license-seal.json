@@ -1,0 +1,6 @@
+{
+    "enabled": false,
+    "host": "",
+    "tpm_device": "/dev/tpmrm0",
+    "recovery_public_key": "keys/license-recovery.pub.pem"
+}

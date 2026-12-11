@@ -1,0 +1,24 @@
+{
+    "enable_hmac": true,
+    "enable_rbac": true,
+    "enable_data_encryption": true,
+    "enable_packet_encryption": false,
+    "timestamp_skew_sec": 300,
+    "nonce_ttl_sec": 300,
+    "auth_fail_limit_per_min": 120,
+    "auth_block_sec": 60,
+    "nonce_store": {
+        "_comment": "driver: memory(기본) | redis | memcache. 여러 인스턴스를 띄울 때만 redis · memcache 로 바꾸고, 이 서버 전용 주소 · redis_prefix 를 적으세요(같은 호스트의 다른 서비스가 쓰는 Redis 를 그대로 가리키지 않게).",
+        "driver": "memory",
+        "memcache_servers": ["localhost:11211"],
+        "redis_addr": "localhost:6379",
+        "redis_password": "",
+        "redis_db": 0,
+        "redis_prefix": "nonce:"
+    },
+    "environments": {
+        "production": {
+            "enable_packet_encryption": true
+        }
+    }
+}
