@@ -1,0 +1,38 @@
+{
+    "_comment": "백업 설정 파일입니다. 백업은 크게 두 축입니다: (1) database — DB 백업으로 엔티티 정의(schema)와 행 데이터(records)를 한 세션으로 함께 백업합니다. database.enabled 하나로 둘 다 제어합니다. (2) files — 업로드된 스토리지 파일 백업(미러)입니다. 모든 백업 산출물은 최상위 storage(여기서는 local-backup)에 prefix 아래로 저장됩니다. database.records 는 엔티티의 표(data · idx · search, include_history 가 true 면 history 도)를 행 그대로 내보냅니다(manifest format raw-v2 — data blob · encrypt 칸이 암호문 그대로라 복원하려면 같은 ENCRYPTION_KEY 가 필요합니다). format 값은 jsonl 만 받습니다. keep_days 는 보관 일수로, 그보다 오래된 백업 세션은 매 백업 후 자동 삭제됩니다. keep_count 는 나이와 무관하게 항상 남기는 최신 세션 수입니다. 활성화하려면 최상위 enabled 를 true 로 변경하세요.",
+    "enabled": false,
+    "storage": "local-backup",
+    "prefix": "backups",
+
+    "database": {
+        "enabled": false,
+        "schedule": "0 2 * * *",
+        "db_group": ["default"],
+        "keep_days": 7,
+        "keep_count": 3,
+        "records": {
+            "entities": {
+                "include": [],
+                "exclude": [],
+                "exclude_patterns": ["*_log"]
+            },
+            "include_history": false,
+            "format": "jsonl",
+            "compress": true,
+            "encrypt_passphrase": "${BACKUP_ENCRYPT_KEY}",
+            "batch_size": 500,
+            "max_concurrent_entities": 3
+        }
+    },
+
+    "files": {
+        "enabled": false,
+        "mode": "realtime"
+    },
+
+    "notification": {
+        "on_success": false,
+        "on_failure": true,
+        "channels": ["log", "smtp"]
+    }
+}
